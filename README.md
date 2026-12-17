@@ -1,18 +1,17 @@
 <p align="center">
-  <img src="./hero-banner.jpg" width="100%" alt="Mahadi Hasan Fahim — CSE Student | Building Web Apps" />
+  <img src="./hero-banner.jpg" width="100%" alt="Mahadi Hasan Fahim — CSE Student at IIUC" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;size=18&amp;pause=1200&amp;color=27918A&amp;center=true&amp;vCenter=true&amp;width=480&amp;lines=CSE+Student+at+IIUC%3BBuilding+Web+Apps%3BLearning+Competitive+Programming" alt="CSE student at IIUC, building web apps and learning competitive programming" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;size=18&amp;pause=1200&amp;color=27918A&amp;center=true&amp;vCenter=true&amp;width=480&amp;lines=CSE+Student+at+IIUC%3BReact+%7C+Next.js+%7C+Node.js+%7C+MongoDB%3BLearning+Competitive+Programming" alt="CSE student at IIUC, focused on React, Next.js, Node.js, and MongoDB" />
 </p>
 
 ## `$ whoami`
 
 ```yaml
 name:       Mahadi Hasan Fahim
-university: International Islamic University Chittagong
-degree:     BSc in Computer Science and Engineering
-focus:      Web apps and competitive programming
+university: BSc in CSE — IIUC (2026–Present)
+focus:      React · Next.js · Node.js · MongoDB
 location:   Bangladesh
 ```
 
@@ -40,14 +39,14 @@ I build apps for group savings, personal finance, and competitive programming pr
 </p>
 
 <p align="center">
-  <img src="./profile-languages.png" width="68%" alt="Top Languages in CP Pulse and SUITEKY" />
+  <img src="./profile-languages.png" width="68%" alt="Top Languages across public repositories" />
 </p>
 
 <p align="center">
   <a href="https://github.com/CODE-0216-UN#js-contribution-activity"><img src="./profile-activity-graph.png" width="100%" alt="GitHub Activity Graph" /></a>
 </p>
 
-<p align="center"><sub>Snapshot · December 17, 2026 · <a href="https://github.com/CODE-0216-UN#js-contribution-activity">Live contribution history</a></sub></p>
+<p align="center"><sub><a href="https://github.com/CODE-0216-UN#js-contribution-activity">Live contribution history</a></sub></p>
 
 
 ## Featured Projects
