@@ -1,0 +1,171 @@
+name: Refresh profile activity
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/profile-activity.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install chart dependency
+        run: python3 -m pip install --quiet Pillow
+      - name: Render activity cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import itertools
+          import json
+          import math
+          import os
+          from collections import Counter
+          from urllib.request import Request, urlopen
+
+          from PIL import Image, ImageDraw, ImageFont
+
+          login = os.environ['PROFILE_LOGIN']
+          token = os.environ['GH_TOKEN']
+
+          def github(url, payload=None):
+              req = Request(url, headers={
+                  'Authorization': f'Bearer {token}',
+                  'Accept': 'application/vnd.github+json',
+              }, data=json.dumps(payload).encode() if payload else None)
+              with urlopen(req, timeout=30) as response:
+                  return json.load(response)
+
+          def read_activity():
+              query = """
+              query($login: String!) {
+                user(login: $login) {
+                  contributionsCollection {
+                    contributionCalendar {
+                      totalContributions
+                      weeks { contributionDays { date contributionCount } }
+                    }
+                  }
+                }
+              }
+              """
+              result = github('https://api.github.com/graphql', {
+                  'query': query, 'variables': {'login': login},
+              })
+              if result.get('errors'):
+                  raise RuntimeError(result['errors'])
+              calendar = result['data']['user']['contributionsCollection']['contributionCalendar']
+              days = [
+                  (day['date'], day['contributionCount'])
+                  for week in calendar['weeks']
+                  for day in week['contributionDays']
+              ]
+              return calendar['totalContributions'], days
+
+          def read_languages():
+              languages = Counter()
+              repos = []
+              for page in itertools.count(1):
+                  batch = github(f'https://api.github.com/users/{login}/repos?per_page=100&page={page}')
+                  repos.extend(batch)
+                  if len(batch) < 100:
+                      break
+              for repo in repos:
+                  if not repo['fork']:
+                      languages.update(github(repo['languages_url']))
+              return len(repos), languages
+
+          def panel(width, height, title):
+              image = Image.new('RGB', (width, height), '#101a29')
+              draw = ImageDraw.Draw(image)
+              draw.rounded_rectangle((1, 1, width-2, height-2), radius=19, outline='#304363', width=2)
+              def text(x, y, value, size=22, color='#e7efff'):
+                  try:
+                      font = ImageFont.truetype('DejaVuSans.ttf', size)
+                  except OSError:
+                      font = ImageFont.load_default(size=size)
+                  draw.text((x, y), str(value), font=font, fill=color)
+              text(28, 19, title, 31, '#94adff')
+              return image, draw, text
+
+          def render(total, days, repo_count, languages):
+              counts = [count for _, count in days]
+              current = len(list(itertools.takewhile(bool, reversed(counts if counts[-1] else counts[:-1]))))
+              longest = max((sum(1 for _ in group) for active, group in itertools.groupby(counts, bool) if active), default=0)
+              image, _, text = panel(550, 219, 'GitHub Stats')
+              rows = [('Contributions in the last year', total),
+                      ('Days with contributions', sum(map(bool, counts))),
+                      ('Public repositories', repo_count)]
+              for i, (label, value) in enumerate(rows):
+                  text(28, 81+38*i, label)
+                  text(420, 81+38*i, f'{value:,}', 22, '#83dfcd')
+              image.save('profile-stats.png')
+
+              image, draw, text = panel(550, 219, 'Contribution Streak')
+              for x, count, label in [(28, current, 'Current streak'), (285, longest, 'Longest streak')]:
+                  text(x, 80, f'{count} days', 40, '#83dfcd')
+                  text(x, 142, label)
+              draw.line((259, 80, 259, 176), fill='#304363', width=2)
+              image.save('profile-streak.png')
+
+              image, draw, text = panel(690, 248, 'Top Languages')
+              text(28, 67, 'Public source repositories', 17, '#a8bad8')
+              size = languages.total()
+              colors = ['#94adff', '#f3cc69', '#83dfcd', '#f5a2be', '#aa98f5']
+              for i, (language, count) in enumerate(languages.most_common(5)):
+                  y = 103+26*i
+                  percent = 100*count/size
+                  color = colors[i]
+                  text(28, y, language, 18)
+                  draw.rounded_rectangle((212, y+6, 570, y+15), radius=4, fill='#293b58')
+                  draw.rectangle((212, y+6, 212+max(1, round(358*percent/100)), y+15), fill=color)
+                  text(592, y, f'{percent:.1f}%', 18, color)
+              image.save('profile-languages.png')
+
+              image, draw, text = panel(1120, 330, 'GitHub Activity Graph')
+              series = days[-31:]
+              text(28, 65, f'Daily contributions · {series[0][0]} to {series[-1][0]}', 20, '#a8bad8')
+              step = max(1, math.ceil(max(count for _, count in series)/4))
+              coords = [(80+990*i/(len(series)-1), 260-154*count/(4*step))
+                        for i, (_, count) in enumerate(series)]
+              for i in range(5):
+                  y = 260-154*i/4
+                  draw.line((80, y, 1070, y), fill='#293b58')
+                  text(28, y-9, i*step, 16)
+              draw.polygon([*coords, (1070, 260), (80, 260)], fill='#1e304d')
+              draw.line(coords, fill='#94adff', width=4)
+              for i, (x, y) in enumerate(coords):
+                  draw.ellipse((x-3, y-3, x+3, y+3), fill='#c2d2ff')
+                  if i % 5 == 0:
+                      text(x-24, 278, series[i][0][5:], 15)
+              image.save('profile-activity-graph.png')
+
+          total, days = read_activity()
+          repo_count, languages = read_languages()
+          render(total, days, repo_count, languages)
+          print(f'Rendered four cards using {len(days)} calendar days and {repo_count} public repositories.')
+          PY
+      - name: Publish updated cards
+        run: |
+          git add profile-stats.png profile-streak.png profile-languages.png profile-activity-graph.png
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GitHub activity cards'
+          git pull --rebase
+          git push
