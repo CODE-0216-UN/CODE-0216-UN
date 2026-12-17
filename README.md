@@ -34,11 +34,7 @@ I build apps for group savings, personal finance, and competitive programming pr
 
 ## GitHub Activity
 
-<p align="center">
-  <a href="https://github.com/CODE-0216-UN?tab=overview#contributions">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=CODE-0216-UN&amp;bg_color=101a29&amp;color=e9f2ff&amp;line=82dbc7&amp;point=ffffff&amp;hide_border=true" alt="GitHub contribution activity for CODE-0216-UN" width="100%" />
-  </a>
-</p>
+[View my GitHub contribution calendar](https://github.com/CODE-0216-UN#js-contribution-activity)
 
 ## Featured Projects
 
