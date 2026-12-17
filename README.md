@@ -34,7 +34,9 @@ I build apps for group savings, personal finance, and competitive programming pr
 
 ## GitHub Activity
 
-[View my GitHub contribution calendar](https://github.com/CODE-0216-UN#js-contribution-activity)
+[![GitHub contribution heatmap, captured December 17, 2026](./github-activity.png)](https://github.com/CODE-0216-UN#js-contribution-activity)
+
+Snapshot through December 17, 2026 · [View my GitHub contribution calendar](https://github.com/CODE-0216-UN#js-contribution-activity)
 
 ## Featured Projects
 
