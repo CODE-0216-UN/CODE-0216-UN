@@ -1,16 +1,34 @@
-## Hi there 👋
+<h1 align="center">Hi, I'm Mahadi Hasan Fahim</h1>
 
-<!--
-**CODE-0216-UN/CODE-0216-UN** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center"><strong>CSE Student | Building Web Apps</strong></p>
+<p align="center">I study CSE at IIUC and build web apps for group savings, personal finance, and competitive programming.</p>
 
-Here are some ideas to get you started:
+## Featured Projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### BHG Savings
+
+<a href="https://bhg-savingss-portal.vercel.app/"><img src="./bhg-savings.jpg" width="680" alt="BHG Savings sign-in screen" /></a>
+
+A group savings portal for Bangladesh Honesty Group, with deposit tracking, member statements, and PDF receipts.
+
+[Open BHG Savings](https://bhg-savingss-portal.vercel.app/)
+
+---
+
+### SUITEKY
+
+<a href="https://suiteky.vercel.app/"><img src="./suiteky.jpg" width="680" alt="SUITEKY sign-in screen" /></a>
+
+A personal ledger for tracking expenses, money lent or borrowed, and investments.
+
+[Open SUITEKY](https://suiteky.vercel.app/) · [Source code](https://github.com/CODE-0216-UN/suiteky)
+
+---
+
+### CP Pulse
+
+<a href="https://cp-pulse-eta.vercel.app/"><img src="./cp-pulse.jpg" width="680" alt="CP Pulse sign-in screen" /></a>
+
+A competitive programming tracker for logging solved problems, keeping up with contests, and following practice habits.
+
+[Open CP Pulse](https://cp-pulse-eta.vercel.app/) · [Source code](https://github.com/CODE-0216-UN/CP-Pulse)
