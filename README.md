@@ -13,9 +13,12 @@ name:       Mahadi Hasan Fahim
 university: BSc in CSE — IIUC (2026–Present)
 focus:      React · Next.js · Node.js · MongoDB
 location:   Bangladesh
+portfolio:  https://code0216.vercel.app/
 ```
 
 I build apps for group savings, personal finance, and competitive programming practice.
+
+[Visit my portfolio](https://code0216.vercel.app/)
 
 ## Tech Stack
 
