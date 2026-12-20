@@ -88,6 +88,6 @@ A competitive programming tracker for logging solved problems, keeping up with c
 
 <a href="https://campusverse-bd.vercel.app/"><img src="https://github.com/CODE-0216-UN/campusverse-showcase/raw/main/campusverse-collage.webp" width="520" alt="Campusverse mobile screens" /></a>
 
-A community app for IIUC students with anonymous conversations, campus discussions, and project collaboration.
+A team project I worked on with **Team Lil brothers**. Campusverse is a community app for IIUC students with anonymous conversations, campus discussions, and project collaboration.
 
 [Open Campusverse](https://campusverse-bd.vercel.app/) · [Showcase](https://github.com/CODE-0216-UN/campusverse-showcase)
